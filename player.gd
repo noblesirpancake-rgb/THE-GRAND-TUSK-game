@@ -1,11 +1,18 @@
 extends CharacterBody2D
 
-
-const SPEED = 100
+var SPEED = 100
 const JUMP_VELOCITY = -280
 
 
+
+
 func _physics_process(delta: float) -> void:
+	if Input.is_action_pressed("sprint"):
+		SPEED = 175
+	else:
+		SPEED = 100
+
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -21,5 +28,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		
+
 
 	move_and_slide()
