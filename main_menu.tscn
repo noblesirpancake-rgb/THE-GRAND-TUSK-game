@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bdijomkerna5"]
+
+[ext_resource type="Script" uid="uid://dm0mn5t5v3wqe" path="res://button.gd" id="1_06t4h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvc7g"]
+bg_color = Color(0.82962304, 0.48172688, 0.5458354, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtj30"]
+bg_color = Color(0.93333334, 0.2, 0.7490196, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw7py"]
+bg_color = Color(1, 0.30993816, 0.47150064, 1)
+
+[node name="MainMenu" type="Control" unique_id=808124626]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=818835288]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.75
+offset_top = -75.5
+offset_right = 141.75
+offset_bottom = 75.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_wvc7g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jtj30")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fw7py")
+text = "Start game"
+script = ExtResource("1_06t4h")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

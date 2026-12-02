@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var base_speed: float = 200
 @export var max_speed: float = 600
 @export var acceleration: float = 150
-
+@export var acceleration_air: float = 90
 
 var current_speed: float
 const JUMP_VELOCITY = -280
@@ -14,14 +14,24 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 
 	var direction := Input.get_axis("ui_left", "ui_right")
+	if is_on_floor():
 	
-	if direction != 0: #!= 0 means is not equal to zero
+		if direction != 0: #!= 0 means is not equal to zero
 		
-		current_speed = move_toward(current_speed, max_speed, acceleration * delta)
+			current_speed = move_toward(current_speed, max_speed, acceleration * delta)
+		else:
+	
+			current_speed = base_speed
 	else:
+		
+		if direction != 0: #!= 0 means is not equal to zero
+		
+			current_speed = move_toward(current_speed, max_speed, acceleration_air * delta)
+		else:
 	
-		current_speed = base_speed
-	
+			current_speed = base_speed
+
+
 	velocity.x = direction * current_speed
 
 	
